@@ -7,149 +7,102 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
     <header>
-    <h1>Aven</h1>
-    <p class="tagline">Become the developer who shows up.</p>
-    <p class="description">A consistency tracker for people learning to code.</p>
-    <p id="challengeName">No challenge yet</p>
-    <p class="progressLine"><span id="progressText">Day 0 of 0</span> <span id="progressPct">0%</span></p>
-    <div id="progressBar"><div id="progressFill"></div></div>
-</header>
+        <h1>Aven</h1>
+        <p class="tagline">Become the developer who shows up.</p>
+        <p class="description">A consistency tracker for people learning to code.</p>
+        <p id="challengeName">No challenge yet</p>
+        <p class="progressLine"><span id="progressText">Day 0 of 0</span> <span id="progressPct">0%</span></p>
+        <div id="progressBar"><div id="progressFill"></div></div>
+    </header>
 
-    <nav id="tabs">
-        <button type="button" data-tab="today">Today</button>
-        <button type="button" data-tab="progress">Progress</button>
-        <button type="button" data-tab="history">History</button>
+    <nav id="tabs" role="tablist" aria-label="Aven sections">
+        <button type="button" id="tabToday" role="tab" data-tab="today"
+                aria-controls="panelToday" aria-selected="true" tabindex="0">Today</button>
+        <button type="button" id="tabProgress" role="tab" data-tab="progress"
+                aria-controls="panelProgress" aria-selected="false" tabindex="-1">Progress</button>
+        <button type="button" id="tabHistory" role="tab" data-tab="history"
+                aria-controls="panelHistory" aria-selected="false" tabindex="-1">History</button>
     </nav>
 
-    <section data-panel="today">
+    <section id="panelToday" role="tabpanel" aria-labelledby="tabToday" data-panel="today" tabindex="0">
         <h2>Today</h2>
-    <!-- Recovery message: hidden till session S19 -->
-   <div id="comeback" hidden></div>
-    <form id="logForm">
-        <fieldset>
-            <legend>What did you do?</legend>
+        <div id="comeback" hidden></div>
+        <form id="logForm">
+            <fieldset>
+                <legend>What did you do?</legend>
+                <input type="radio" id="typeLearned" name="type" value="learned" required>
+                <label for="typeLearned">Learned</label>
+                <input type="radio" id="typeBuilt" name="type" value="built">
+                <label for="typeBuilt">Built</label>
+                <input type="radio" id="typeReviewed" name="type" value="reviewed">
+                <label for="typeReviewed">Reviewed</label>
+            </fieldset>
 
-            <input type="radio" id="typeLearned" name="type" value="learned" required>
-            <label for="typeLearned">Learned</label>
+            <div>
+                <label for="minutes">Minutes</label>
+                <input type="number" id="minutes" name="minutes"
+                       min="1" max="1440" step="1" inputmode="numeric"
+                       placeholder="e.g. 30" required>
+            </div>
+            <div>
+                <label for="note">Note (optional)</label>
+                <textarea id="note" name="note" rows="3" maxlength="280"
+                          placeholder="What did you learn or build?"></textarea>
+            </div>
+            <button type="submit" id="logButton">Log Today</button>
+        </form>
+        <p id="formMessage" aria-live="polite"></p>
+    </section>
 
-            <input type="radio" id="typeBuilt" name="type" value="built">
-            <label for="typeBuilt">Built</label>
-
-            <input type="radio" id="typeReviewed" name="type" value="reviewed">
-            <label for="typeReviewed">Reviewed</label>
-        </fieldset>
-
-        <div>
-            <label for="minutes">Minutes</label>
-            <input type="number" id="minutes" name="minutes"
-                   min="1" max="1440" step="1" inputmode="numeric"
-                   placeholder="e.g. 30" required>
+    <section id="panelProgress" role="tabpanel" aria-labelledby="tabProgress" data-panel="progress" tabindex="0" hidden>
+        <h2>Progress</h2>
+        <div class="statGrid">
+            <div class="card"><p>Challenge day</p><p id="statDay" class="statValue">0</p></div>
+            <div class="card"><p>Days completed</p><p id="statCompleted" class="statValue">0</p></div>
+            <div class="card"><p>Current streak</p><p id="statStreak" class="statValue">0</p></div>
+            <div class="card"><p>Longest streak</p><p id="statLongest" class="statValue">0</p></div>
         </div>
-
-        <div>
-            <label for="note">Note (optional)</label>
-            <textarea id="note" name="note" rows="3" maxlength="280"
-                      placeholder="What did you learn or build?"></textarea>
-        </div>
-
-        <button type="submit" id="logButton">Log Today</button>
-    </form>
-    <p id="formMessage" aria-live="polite"></p>
-</section>
-
-    <section data-panel="progress">
-      <h2>Progress</h2>
-      <div class="statGrid">
-    <div class="card">
-        <p>Challenge day</p>
-        <p id="statDay" class="statValue">0</p>
-    </div>
-    <div class="card">
-        <p>Days completed</p>
-        <p id="statCompleted" class="statValue">0</p>
-    </div>
-    <div class="card">
-        <p>Current streak</p>
-        <p id="statStreak" class="statValue">0</p>
-    </div>
-    <div class="card">
-        <p>Longest streak</p>
-        <p id="statLongest" class="statValue">0</p>
-    </div>
-</div>
         <p>Challenge completion: <span id="statPct">0%</span></p>
         <h3>This week</h3>
     </section>
 
-
-    <section data-panel="history">
+    <section id="panelHistory" role="tabpanel" aria-labelledby="tabHistory" data-panel="history" tabindex="0" hidden>
         <h2>History</h2>
     </section>
 
-    <!-- Challenge setup screen -->
+    <!-- The setup screen remains hidden until challenge setup logic sec -->
     <section id="setup" hidden>
-    <h2>Ready to Start your challenge?</h2>
-
-    <p>Choose your goal and start showing up.</p>
-
-    <form id="setupForm">
-
-        <!-- Challenge name -->
-        <div>
-            <label for="setupName">Challenge name</label>
-            <input
-                type="text"
-                id="setupName"
-                name="name"
-                placeholder="e.g. 100 Days of Code"
-                required
-            >
-        </div>
-
-        <!-- Challenge duration -->
-        <div>
-            <label for="setupDays">Duration (days)</label>
-            <input
-                type="number"
-                id="setupDays"
-                name="goalDays"
-                min="1"
-                max="3650"
-                step="1"
-                required
-            >
-
-            <p>Or choose a quick duration:</p>
-
+        <h2>Start your challenge</h2>
+        <p>Choose your goal and start showing up.</p>
+        <form id="setupForm">
             <div>
-                <button type="button" data-days="30">30</button>
-                <button type="button" data-days="50">50</button>
-                <button type="button" data-days="100">100</button>
-                <button type="button" data-days="500">500</button>
-                <button type="button" data-days="1000">1000</button>
+                <label for="setupName">Challenge name</label>
+                <input type="text" id="setupName" name="name"
+                       placeholder="e.g. 100 Days of Code" required>
             </div>
-        </div>
+            <div>
+                <label for="setupDays">Duration (days)</label>
+                <input type="number" id="setupDays" name="goalDays"
+                       min="1" max="3650" step="1" required>
+                <p>Or choose a quick duration:</p>
+                <div>
+                    <button type="button" data-days="30">30</button>
+                    <button type="button" data-days="50">50</button>
+                    <button type="button" data-days="100">100</button>
+                    <button type="button" data-days="500">500</button>
+                    <button type="button" data-days="1000">1000</button>
+                </div>
+            </div>
+            <div>
+                <label for="setupMinutes">Daily target (minutes)</label>
+                <input type="number" id="setupMinutes" name="minMinutes"
+                       min="1" step="1" placeholder="e.g. 30" required>
+            </div>
+            <button type="submit">Start Challenge</button>
+        </form>
+    </section>
 
-        <!-- Daily coding target -->
-        <div>
-            <label for="setupMinutes">Daily target (minutes)</label>
-            <input
-                type="number"
-                id="setupMinutes"
-                name="minMinutes"
-                min="1"
-                step="1"
-                placeholder="e.g. 30"
-                required
-            >
-        </div>
-
-        <button type="submit">Start Challenge</button>
-
-    </form>
-</section>
     <script src="js/storage.js"></script>
     <script src="js/logic.js"></script>
     <script src="js/app.js"></script>

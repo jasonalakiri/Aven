@@ -1,41 +1,57 @@
-*{
-    box-sizing: border-box;
+/* aven */
+:root {
+  --bg: #0B1220;
+  --surface: #111A2D;
+  --border: #223049;
+  --text: #F2F5FA;
+  --muted: #9AA8C0;
+  --primary: #FF7A00;
+  --streak: #FFD43B;
+  --challenge: #8B5CF6;
+  --success: #22C55E;
+  --error: #EF4444;
 }
-/* body */
- body {
-  background: #0B1220;
-  color: #F2F5FA;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
   font-family: system-ui, sans-serif;
   line-height: 1.5;
   margin: 0;
   padding: 41px 25px;
 }
-/* header */
+
 header {
   margin-bottom: 24px;
 }
+
 h1 {
   font-size: 44px;
   letter-spacing: -0.02em;
-  color: #FF7A00;
+  color: var(--primary);
   margin: 0 0 6px;
 }
+
 .tagline {
   font-size: 20px;
   font-weight: bold;
-  color: #F2F5FA;
+  color: var(--text);
   margin: 0 0 4px;
 }
+
 .description {
   font-size: 15px;
-  color: #9AA8C0;
+  color: var(--muted);
   margin: 0 0 20px;
 }
 
-/* button */
 button {
-  background: #FF7A00;
-  color: #0B1220;
+  background: var(--primary);
+  color: var(--bg);
   border: none;
   padding: 12px 24px;
   border-radius: 10px;
@@ -43,40 +59,41 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
+
 button:hover {
-    background: #8B5CF1;
+  background: var(--challenge);
 }
 
-
-/* progress datapanel */
 .statGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;    
-  margin-bottom: 24px;          
+  gap: 24px;
+  margin-bottom: 24px;
 }
+
 .card {
-  background: #111A2D;       
-  border: 1px solid #223041;        
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px 24px;
 }
+
 .card p {
-  margin: 0;               
+  margin: 0;
 }
+
 .card p:first-child {
-  color: #9AA8C0;
+  color: var(--muted);
   font-size: 15px;
   margin-bottom: 6px;
 }
+
 .statValue {
-  font-size: 33px;               
+  font-size: 33px;
   font-weight: bold;
-  color: #FFD43B;     
+  color: var(--streak);
 }
 
-
-/* small screen */
 @media screen and (max-width: 400px) {
   body {
     padding: 24px 16px;
@@ -96,4 +113,8 @@ button:hover {
   .statGrid {
     grid-template-columns: repeat(4, 1fr);
   }
+}
+
+[hidden] {
+  display: none !important;
 }

@@ -1,4 +1,4 @@
-/* aven */
+/* Aven */
 :root {
   --bg: #0B1220;
   --surface: #111A2D;
@@ -16,6 +16,7 @@
   box-sizing: border-box;
 }
 
+/* Body */
 body {
   background: var(--bg);
   color: var(--text);
@@ -93,7 +94,21 @@ button:hover {
   font-weight: bold;
   color: var(--streak);
 }
+/* Setup */
+#setup [data-days] {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
 
+#setup [data-days]:hover {
+  background: var(--border);
+}
+
+/* Media Queries & Responsive Design */
 @media screen and (max-width: 400px) {
   body {
     padding: 24px 16px;
@@ -108,7 +123,31 @@ button:hover {
     padding: 14px 24px;
   }
 }
+/* Form Elements & Inputs */
+#logForm input[type="number"],
+#logForm textarea {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
 
+#logForm textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+#logForm input[type="number"]:focus,
+#logForm textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(255 122 0 / 0.25);
+}
 @media screen and (min-width: 700px) {
   .statGrid {
     grid-template-columns: repeat(4, 1fr);
@@ -117,4 +156,247 @@ button:hover {
 
 [hidden] {
   display: none !important;
+}
+
+/* ===== S05 + S06 merged Radio pills use input + label */
+
+/* S06 container: centre content, cap width on wide screens */
+header,
+#tabs,
+section[data-panel],
+#setup {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+/* S05 header + progress */
+#challengeName {
+  font-size: 18px;
+  font-weight: bolder;
+  margin: 0 0 4px;
+}
+
+.progressLine {
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+#progressPct {
+  color: var(--text);
+  font-weight: bolder;
+}
+
+#progressBar {
+  height: 10px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#progressFill {
+  height: 100%;
+  width: 0;
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+/* S05 tab bar (overrides global orange button) */
+#tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+  margin-bottom: 24px;
+}
+
+#tabs [data-tab] {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 18px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#tabs [data-tab]:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+#tabs [data-tab][aria-selected="true"] {
+  background: var(--primary);
+  color: var(--bg);
+}
+
+#tabs [data-tab]:focus-visible {
+  outline: 3px solid var(--streak);
+  outline-offset: 2px;
+}
+
+/* S05 labels + form spacing */
+#logForm fieldset {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+#logForm legend {
+  color: var(--muted);
+  font-weight: bold;
+  padding: 0 6px;
+}
+
+#logForm > div {
+  margin-bottom: 20px;
+}
+
+#logForm > div > label,
+#setupForm label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+#formMessage {
+  color: var(--error);
+  min-height: 24px;
+}
+
+/* S05 radio pills: input sits before label, so + means "label right after" */
+#logForm input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+#logForm input[type="radio"] + label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#logForm input[type="radio"] + label:hover {
+  background: var(--border);
+}
+
+#logForm input[type="radio"]:checked + label {
+  background: var(--primary);
+  color: var(--bg);
+  border-color: var(--primary);
+}
+
+#logForm input[type="radio"]:focus-visible + label {
+  box-shadow: 0 0 0 3px rgb(255 122 0 / 0.35);
+}
+
+/* S05 primary buttons: easy to tap */
+#logButton,
+#setupForm button[type="submit"] {
+  min-height: 48px;
+}
+
+/* S05 stat cards: yellow is for streaks (brief brand tokens) */
+.statValue {
+  color: var(--text);
+}
+
+#statStreak {
+  color: var(--streak);
+}
+
+/* S05 setup card + setup inputs (same premium style as log inputs) */
+#setup {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+#setupForm > div {
+  margin-bottom: 20px;
+}
+
+#setupForm input[type="text"],
+#setupForm input[type="number"] {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#setupForm input[type="text"]:focus,
+#setupForm input[type="number"]:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(255 122 0 / 0.25);
+}
+
+/* S05 recovery + empty state (ready for S19 / S21, calm colours, no red) */
+#comeback {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--challenge);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.emptyState {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* S06 small phones: tighter gaps, nothing scrolls sideways */
+@media screen and (max-width: 640px) {
+  .statGrid {
+    gap: 12px;
+  }
+
+  .card {
+    padding: 14px 16px;
+  }
+
+  #tabs [data-tab] {
+    flex: 1;
+    padding: 10px 8px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  #setup {
+    padding: 16px;
+  }
 }

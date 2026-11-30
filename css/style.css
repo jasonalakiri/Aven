@@ -238,6 +238,11 @@ section[data-panel],
   outline: 3px solid var(--streak);
   outline-offset: 2px;
 }
+/* Focus styles for buttons */
+button:focus-visible {
+  outline: 3px solid var(--streak);
+  outline-offset: 2px;
+}
 
 /* S05 labels + form spacing */
 #logForm fieldset {
@@ -388,6 +393,14 @@ section[data-panel],
   #tabs [data-tab] {
     flex: 1;
     padding: 10px 8px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  #logButton,
+  #setupForm button[type="submit"] {
+    width: 90%;
+    padding: 14px 24px;
   }
 }
 
